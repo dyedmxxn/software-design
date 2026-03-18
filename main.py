@@ -2,6 +2,8 @@ import random
 from typing import List, Dict
 from collections import Counter
 from pprint import pprint
+from achievements import achievements_update
+from reports import write_report
 
 #global variables
 DEFAULT_EVENT = 0
@@ -111,7 +113,7 @@ def character_report(char: List[Dict]) -> List[Dict]:
     if not char:
         return []
 
-    result = [] # list of characters with new keys(calculated based on old  keys)
+    result = [] # list of characters with new keys(calculated based on old keys)
 
     for c in char:
         result.append(
@@ -134,9 +136,9 @@ def character_report(char: List[Dict]) -> List[Dict]:
     # update every character's info to know who is MVP
     for char in result:
         if mvp_score == char.get("Avg score"):
-            char.update({"MVP": "True"})
+            char.update({"MVP": True})
         else:
-            char.update({"MVP": "False"})
+            char.update({"MVP": False})
 
     return result
 
@@ -149,7 +151,7 @@ def final_report(events_list: List[int], log: str, char: List[Dict]) -> Dict:
     #Get MVPs name without any other unnecessary info
     MVP = None
     for char in FC_report:
-        if char.get("MVP") == "True":
+        if char.get("MVP"):
             MVP = char.get("Name")
 
     return {
@@ -161,4 +163,15 @@ def final_report(events_list: List[int], log: str, char: List[Dict]) -> Dict:
 
 if __name__ == '__main__':
     report = final_report(events, text_log, characters)
+    char_data = report.get("Character report")
+    achievements_update(char_data)
     pprint(report)
+
+    char_list_OWA = []
+    for char in char_data:
+        if len(char.get("Achievements")) != 0:
+            char_list_OWA.append(char)
+
+    char_list_OWA.sort(key=lambda x: x["Achievements"], reverse=True)
+
+    write_report(char_list_OWA, "session_result.txt")

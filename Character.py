@@ -31,13 +31,12 @@ class Character:
         return abs(sum(damage for damage in self.__actions if damage < 0))
 
     def check_basic_achievements(self) -> None:
-        damage_dealt = self.damage_dealt()
-        damage_received = self.damage_received()
-
-        if damage_dealt > 50:
+        if self.damage_dealt() > 50:
             self.achievements.add("Berserker")
-        if damage_received > 20:
+
+        if self.damage_received() > 20:
             self.achievements.add("Tank")
-        if damage_received == 0:
+
+        if self.damage_received() == 0:
             self.achievements.add("Lucky")
 

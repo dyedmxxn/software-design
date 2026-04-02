@@ -1,0 +1,5 @@
+services:
+  logger_app:
+    build: .
+    volumes:
+      - ./logs:/task/logs
